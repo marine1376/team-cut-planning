@@ -18,6 +18,7 @@
         body.team-brand { background: #E8F5E9; }
         body.team-tvprod { background: #E3F2FD; }
         body.team-ppi { background: #FCE4EC; }
+        body.team-admin { background: #EDE7F6; }
 
         .container { max-width: 1000px; margin: 0 auto; }
 
@@ -43,6 +44,7 @@
         .tab-btn.brand { background: #E8F5E9; }
         .tab-btn.tvprod { background: #E3F2FD; }
         .tab-btn.ppi { background: #FCE4EC; }
+        .tab-btn.admin { background: #EDE7F6; }
         .tab-btn.active { opacity: 1; transform: translateY(2px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
         .tab-btn:hover { opacity: 0.9; }
 
@@ -275,6 +277,7 @@
             <button class="tab-btn brand" onclick="switchTeam('BRAND')">☄️ Team BRAND</button>
             <button class="tab-btn tvprod" onclick="switchTeam('TVPROD')">💥 Team TV PROD</button>
             <button class="tab-btn ppi" onclick="switchTeam('PPI')">🌋 Team PPI</button>
+            <button class="tab-btn admin" onclick="switchTeam('ADMIN')">⚡️ Team ADMIN</button>
         </div>
 
         <div class="header">
@@ -405,9 +408,16 @@
             PPI: {
                 name: 'PPI',
                 title: 'Où est la team PPI ? 🌋',
-                members: ['Inès', 'Louise', 'Lina', 'Emma', 'Benjamin'],
+                members: ['Inès', 'Louise', 'Lina', 'Benjamin', 'Emma'],
                 bgClass: 'team-ppi',
                 tabClass: 'ppi'
+            },
+            ADMIN: {
+                name: 'ADMIN',
+                title: 'Où est la team ADMIN ? ⚡️',
+                members: ['Audrey', 'Marine', 'Aël'],
+                bgClass: 'team-admin',
+                tabClass: 'admin'
             }
         };
 
@@ -736,4 +746,3 @@
     </script>
 </body>
 </html>
-
