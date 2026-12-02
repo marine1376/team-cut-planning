@@ -20,16 +20,16 @@
         body.team-ppi { background: #FCE4EC; }
         body.team-admin { background: #EDE7F6; }
 
-        .container { max-width: 1000px; margin: 0 auto; }
+        .container { max-width: 1100px; margin: 0 auto; }
 
         button:focus-visible, input:focus-visible, .cell-content:focus-visible {
             outline: 3px solid #3b82f6;
             outline-offset: 2px;
         }
 
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: nowrap; overflow-x: auto; }
         .tab-btn {
-            padding: 12px 24px;
+            padding: 12px 10px; flex: 1; white-space: nowrap;
             border: none;
             border-radius: 12px 12px 0 0;
             cursor: pointer;
@@ -261,7 +261,7 @@
             .title-section h1 { font-size: 1.5rem; }
             .options-grid { grid-template-columns: repeat(2, 1fr); }
             .tabs { width: 100%; }
-            .tab-btn { flex: 1 1 45%; text-align: center; padding: 10px 12px; font-size: 0.9rem; }
+            .tab-btn { flex: 0 0 auto; padding: 10px 14px; font-size: 0.9rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
