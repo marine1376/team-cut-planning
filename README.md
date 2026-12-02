@@ -1,2 +1,2 @@
-# ou-est-la_team
+# ou-est-la-team
 Planning équipe
