@@ -1,2 +1,2 @@
-# team-cut-planning
-Planning équipe CUT
+# ou-est-la_team
+Planning équipe
