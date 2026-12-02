@@ -16,6 +16,7 @@
         body.team-cut { background: #FFE5D0; }
         body.team-hero { background: #FFF9E6; }
         body.team-brand { background: #E8F5E9; }
+        body.team-tvprod { background: #E3F2FD; }
 
         .container { max-width: 1000px; margin: 0 auto; }
 
@@ -39,6 +40,7 @@
         .tab-btn.cut { background: #FFE5D0; }
         .tab-btn.hero { background: #FFF9E6; }
         .tab-btn.brand { background: #E8F5E9; }
+        .tab-btn.tvprod { background: #E3F2FD; }
         .tab-btn.active { opacity: 1; transform: translateY(2px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
         .tab-btn:hover { opacity: 0.9; }
 
@@ -255,7 +257,7 @@
             .title-section h1 { font-size: 1.5rem; }
             .options-grid { grid-template-columns: repeat(2, 1fr); }
             .tabs { width: 100%; }
-            .tab-btn { flex: 1; text-align: center; padding: 10px 12px; font-size: 0.9rem; }
+            .tab-btn { flex: 1 1 45%; text-align: center; padding: 10px 12px; font-size: 0.9rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -269,6 +271,7 @@
             <button class="tab-btn cut active" onclick="switchTeam('CUT')">🚀 Team CUT</button>
             <button class="tab-btn hero" onclick="switchTeam('HERO')">🧨 Team HERO</button>
             <button class="tab-btn brand" onclick="switchTeam('BRAND')">☄️ Team BRAND</button>
+            <button class="tab-btn tvprod" onclick="switchTeam('TVPROD')">💥 Team TV PROD</button>
         </div>
 
         <div class="header">
@@ -388,6 +391,13 @@
                 members: ['Émilie', 'Chloé', 'Nina'],
                 bgClass: 'team-brand',
                 tabClass: 'brand'
+            },
+            TVPROD: {
+                name: 'TVPROD',
+                title: 'Où est la team TV PROD ? 💥',
+                members: ['Benjamin', 'Ingrid', 'Julie', 'Hind'],
+                bgClass: 'team-tvprod',
+                tabClass: 'tvprod'
             }
         };
 
