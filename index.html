@@ -255,6 +255,9 @@
         }
         .btn-cancel:hover { background: #f5f5f5; }
         .btn-save:hover { background: #2d2d4a; }
+        .btn-clear { padding: 12px 18px; border-radius: 10px; border: 1px solid #f5c2c7; background: #fff5f5; color: #c82333; cursor: pointer; font-size: 0.9rem; font-weight: 500; margin-right: auto; }
+        .btn-clear:hover { background: #fde8e8; }
+
 
         @media (max-width: 600px) {
             .header { flex-direction: column; align-items: flex-start; }
@@ -367,6 +370,8 @@
             </div>
 
             <div class="modal-actions">
+                <button class="btn-clear" id="clearBtn" onclick="clearSelection()">🗑️ Retirer</button>
+
                 <button class="btn-cancel" onclick="closeModal()">Annuler</button>
                 <button class="btn-save" onclick="saveSelection()">Enregistrer</button>
             </div>
@@ -685,6 +690,8 @@
                 if (btn) btn.classList.add('selected');
                 document.getElementById('precisionInput').value = existing.precision || '';
             }
+            document.getElementById('clearBtn').style.display = existing ? 'inline-block' : 'none';
+
             document.getElementById('modalOverlay').classList.add('active');
         }
 
@@ -701,6 +708,21 @@
             });
         }
 
+                async function clearSelection() {
+            const weekKey = getWeekKey(currentWeekOffset);
+            const member = currentCell.member;
+            const dayIndex = currentCell.dayIndex;
+            const applyToWeek = document.getElementById('applyWeek').checked;
+            const daysToClear = applyToWeek ? [0, 1, 2, 3, 4] : [dayIndex];
+            if (data[weekKey] && data[weekKey][member]) {
+                daysToClear.forEach(i => { delete data[weekKey][member][i]; });
+            }
+            closeModal();
+            renderTable();
+            for (const i of daysToClear) {
+                await saveToServer(weekKey, member, i, 'delete', '');
+            }
+        }
         async function saveSelection() {
             if (!currentSelection) {
                 alert('Veuillez sélectionner une option.');
